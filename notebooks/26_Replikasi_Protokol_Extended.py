@@ -30,8 +30,9 @@ from xgboost import XGBClassifier
 
 warnings.filterwarnings("ignore")
 
-REPO = r"C:\Users\elhas\.gemini\antigravity\brain\68254fd3-1220-4eca-9d44-26f6ede5de3a\scratch\repo\dl-deteksi-anemia-main"
-OUT_DIR = r"C:\Users\elhas\.gemini\antigravity\brain\68254fd3-1220-4eca-9d44-26f6ede5de3a\scratch"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(REPO, "results", "csv")
+os.makedirs(OUT_DIR, exist_ok=True)
 
 df = pd.read_csv(os.path.join(REPO, "results", "csv", "large", "fitur_ablasi.csv.gz"))
 palm = df[df["site"] == "Palm"].sort_values("file").reset_index(drop=True)
